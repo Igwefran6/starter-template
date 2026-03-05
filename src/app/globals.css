@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* Colors - using CSS variables defined below */
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-border: var(--color-border);
+  --color-surface: var(--color-surface);
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Borders */
+  --radius-card: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+
+  /* Keyframes for Shadcn animations */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Customizing slide-in/out to prevent "falling from top of page" issues */
+  /* These map to the utility classes used by Shadcn e.g. animate-in fade-in zoom-in slide-in-from-top-2 */
+}
+
+:root {
+  /* Default theme variables (Navy Trust) */
+  --color-primary: #1e3a8a;
+  --color-secondary: #475569;
+  --color-accent: #0ea5e9;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #3b82f6;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-border: #e2e8f0;
+
+  /* We added surface to tailwind config, define it here */
+  --color-surface: #ffffff;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 14px;
+}
+
+/* Utilities */
+.surface {
+  @apply bg-surface border border-border rounded-card shadow-sm;
+}
+
+.data-value {
+  font-family: var(--font-mono);
+  @apply font-medium;
+}
+
+/* Shadcn/Recharts overrides if needed */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--color-border);
+}
